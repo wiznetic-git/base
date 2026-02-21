@@ -1,0 +1,28 @@
+{
+    "name": "wiznetic/corenetic-base",
+    "description": "Corenetic Framework — bare core skeleton. A modular PHP framework with attribute-based routing, middleware pipeline and event-driven kernel.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "wiznetic/kernel": "^1.0",
+        "symfony/var-dumper": "^7.0"
+    },
+    "autoload": {
+        "files": [
+            "app/System/app/Helpers/helpers.php"
+        ]
+    },
+    "scripts": {
+        "post-create-project-cmd": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php -r \"echo '\\nCorenetic installed. Edit .env and run: php -S localhost:8000 -t public\\n';\""
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
